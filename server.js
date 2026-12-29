@@ -35,9 +35,25 @@ button:active{transform:scale(.99)}
 <div class="foot">DeployVera 免费主机 · 24 小时在线</div>
 </div><script>
 let myIp='';
+function friendlyUa(ua){
+  let os='未知系统';
+  if(/Windows NT 10/.test(ua))os='Windows 10/11';
+  else if(/Windows/.test(ua))os='Windows';
+  else if(/Android/.test(ua))os='Android';
+  else if(/iPhone|iPad/.test(ua))os='iOS';
+  else if(/Mac OS X/.test(ua))os='macOS';
+  else if(/Linux/.test(ua))os='Linux';
+  let b='未知浏览器',m;
+  if(m=ua.match(/Edg\\/([\\d.]+)/))b='Edge '+m[1].split('.')[0];
+  else if(m=ua.match(/OPR\\/([\\d.]+)/))b='Opera '+m[1].split('.')[0];
+  else if(m=ua.match(/Firefox\\/([\\d.]+)/))b='Firefox '+m[1].split('.')[0];
+  else if(m=ua.match(/Chrome\\/([\\d.]+)/))b='Chrome '+m[1].split('.')[0];
+  else if(m=ua.match(/Version\\/([\\d.]+).*Safari/))b='Safari '+m[1].split('.')[0];
+  return b+' · '+os;
+}
 fetch('/api').then(r=>r.json()).then(d=>{
   myIp=d.ip;document.getElementById('ip').textContent=d.ip||'未知';
-  document.getElementById('ua').textContent=navigator.userAgent;
+  document.getElementById('ua').textContent=friendlyUa(navigator.userAgent);
   document.getElementById('lang').textContent=navigator.language;
   document.getElementById('time').textContent=new Date().toLocaleString('zh-CN');
   return fetch('https://ipapi.co/'+encodeURIComponent(d.ip)+'/json/');
